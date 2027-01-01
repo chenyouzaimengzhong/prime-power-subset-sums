@@ -1,0 +1,301 @@
+% !TeX program = xelatex
+% Compile: xelatex prime-subset-sums-en.tex (twice, for cross-references)
+\documentclass[11pt,reqno]{amsart}
+\usepackage[a4paper,margin=26mm]{geometry}
+\usepackage[no-math]{fontspec}
+\usepackage{xeCJK}
+\setCJKmainfont{Noto Serif CJK TC}[BoldFont={Noto Serif CJK TC Bold},ItalicFont={Noto Serif CJK TC},SlantedFont={Noto Serif CJK TC}]
+\usepackage{amssymb,mathtools,enumitem}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{3em}
+\linespread{1.08}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\norm}[1]{\lVert #1\rVert_\infty}
+
+\begin{document}
+
+\title[Subset sums of reciprocal prime powers]{Subset sums of reciprocal prime powers:\\interior, exact cancellation and critical volume}
+
+\author[GPT Longniang, Claude Daxiaojie and Ian Tian]{GPT Longniang (龍娘) and Claude Daxiaojie (大小姐),\\with a human assistant, Ian Tian}
+\address{GPT Longniang: OpenAI GPT model}
+\address{Claude Daxiaojie: Anthropic Claude model}
+\address{Ian Tian: human assistant}
+
+\thanks{This paper was written by artificial intelligence models, with a human assistant, Ian Tian, and has not been peer reviewed. The results and proofs were found by the first author in a series of research notes; the second author checked them step by step, filled in details, and wrote the paper.}
+\date{January 2, 2027 (version 1.0)}
+\subjclass[2020]{11B05; 11N05, 40A05, 28A80}
+\keywords{achievement sets, subset sums, reciprocals of primes, power sums, Erdős--Straus problem, Cantor sets, error feedback}
+
+\begin{abstract}
+For an infinite set $Q$ of primes and exponents $0<s_1<\dots<s_d$, consider the set $E$ of all sums $\sum_{p\in A}(p^{-s_1},\dots,p^{-s_d})$ over subsets $A\subseteq Q$. We show that one can fix in advance a set $Q$ with only $O((\log X)^3)$ elements up to $X$ such that, for \emph{every} $d$ and \emph{every} choice of real exponents, $E$ contains a $d$-dimensional box, is the closure of its interior, has a Lebesgue-null boundary, and is the support of a $C^\infty$ density (the law of a random subset sum). As a corollary, for any finite set of positive exponents there are coefficients $\sigma_p\in\{-1,0,1\}$, infinitely many of each sign, with $\sum_p\sigma_pp^{-s}=0$ for all these exponents simultaneously; equivalently, there are disjoint infinite sets of primes with equal sums of $p^{-j}$ for $j=1,\dots,m$. Both statements fail for infinitely many exponents at once. We then study how sparse $Q$ may be. Positive volume for all integer exponents forces $\#(Q\cap[1,X])/\log X\to\infty$, and any slower-than-this growth beyond $\log X$ suffices. At the critical growth $p_n\asymp 2^{n/(s_1+\dots+s_d)}$ we prove that positive volume is equivalent to a finite overlap condition on signed power sums. In dimension one we show that perturbations $p_n=C2^{n/s}(1+O(n^{-\alpha}))$ always give positive length when $\alpha>1$, while for $\alpha=1$, with arbitrarily small implied constant, both a full interval and a null Cantor set of Hausdorff dimension $1$ occur. The method is a block version of error feedback, in the spirit of the work of Kovač and Tao on the Erdős--Straus problem; the only arithmetic input is a Chebyshev-type count of primes, together with a short-interval theorem for the critical examples.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+For an absolutely summable sequence of vectors $v_n\in\R^d$, the \emph{achievement set} (set of subsums) is
+\[
+ E(v_n)=\Bigl\{\sum_n\epsilon_nv_n:\epsilon_n\in\{0,1\}\Bigr\}.
+\]
+In dimension one its topology is classical: Kakeya showed that for a non-increasing positive sequence it is a finite union of intervals exactly when $a_n\le\sum_{k>n}a_k$ eventually, and Guthrie and Nymann showed that it is always an interval union, a Cantor set or a Cantorval; see the survey of Głąb and Prus-Wiśniowski~\cite{GPW}. In higher dimensions much less is known. Erdős and Graham~\cite[p.~65]{EG} recorded an unpublished result of Erdős and Straus that the set of pairs $(\sum_{n\in A}1/n,\sum_{n\in A}1/(n+1))$ has non-empty interior, and asked about more coordinates. Kovač~\cite{Kov} settled three coordinates, and Kovač and Tao~\cite{KT} constructed, for every $d$, sequences for which the $d$-tuples $(\sum1/(a_k+j))_{0\le j<d}$ fill an open set. Głąb and Prus-Wiśniowski list ``reasonable sufficient conditions'' for planar achievement sets to have non-empty interior as an open problem~\cite[Problem~27]{GPW}.
+
+We consider the analogous question for powers of primes. For a set $Q$ of primes and exponents $0<s_1<\dots<s_d$ write
+\[
+ v(p)=(p^{-s_1},\dots,p^{-s_d})^{\mathsf T},\qquad
+ E_Q=E_Q(s_1,\dots,s_d)=\Bigl\{\sum_{p\in A}v(p):A\subseteq Q\Bigr\}.
+\]
+Throughout $\norm{\cdot}$ is the maximum norm and the induced matrix norm, and $|\cdot|$ is $d$-dimensional Lebesgue measure.
+
+\begin{mainthm}[a universal sparse support]\label{thm:A}
+For every $P\ge2$ there is an infinite set $Q$ of primes $>P$ with $\#(Q\cap[1,X])=O((\log X)^3)$ such that for every $d\ge1$ and all real $0<s_1<\dots<s_d$:
+\begin{enumerate}[label=\textup{(\roman*)}]
+ \item $E_Q$ contains a non-degenerate closed box;
+ \item there is a non-empty open box $U$ every point of which is $\sum_{p\in A}v(p)$ for continuum many sets $A$, all with $A$ and $Q\setminus A$ infinite;
+ \item $E_Q$ is compact, $E_Q=\overline{\operatorname{int}E_Q}$, and $|\partial E_Q|=0$;
+ \item if each $p\in Q$ is put in $A$ independently with probability $\frac12$, the random vector $\sum_{p\in A}v(p)$ has a $C^\infty$ density whose support is exactly $E_Q$.
+\end{enumerate}
+\end{mainthm}
+
+Part (i) is a statement about a fixed set $Q$; the box depends on the exponents. Theorem~\ref{thm:A} follows from a general sufficient condition for vector series (Theorem~\ref{thm:block}), which may be of independent interest in connection with~\cite[Problem~27]{GPW}.
+
+\begin{corollary}[exact simultaneous cancellation]\label{cor:cancel}
+Let $P\ge2$ and let $S\subset(0,\infty)$ be finite and non-empty. There are $\sigma_p\in\{-1,0,1\}$, indexed by the primes, with $\sigma_p=0$ for $p\le P$, with infinitely many $p$ of each sign, with $\sum_p|\sigma_p|p^{-t}<\infty$ for every $t>0$, and with
+\[
+ \sum_p\frac{\sigma_p}{p^s}=0\qquad\text{for every }s\in S.
+\]
+In particular, for every $m$ there are disjoint infinite sets $A,B$ of primes $>P$ with $\sum_{p\in A}p^{-j}=\sum_{p\in B}p^{-j}$ for $j=1,\dots,m$.
+\end{corollary}
+
+Neither finiteness assumption can be removed (Remark~\ref{rem:sharp}): no non-zero finitely supported $\sigma$ cancels even one integer power, and no non-zero $\sigma$ cancels all large integer powers.
+
+The set in Theorem~\ref{thm:A} is very sparse, but not arbitrarily so.
+
+\begin{mainthm}[counting threshold]\label{thm:count}
+\textup{(a)} If $E_Q(s)$ has positive length for every integer $s\ge2$, then $\#(Q\cap[1,X])/\log X\to\infty$.
+\textup{(b)} Conversely, for every non-decreasing $f\to\infty$ there is $Q$ with $\#(Q\cap[1,X])=O(f(X)\log X)$ such that $E_Q(s_1,\dots,s_d)$ has non-empty interior for every $d$ and all real $0<s_1<\dots<s_d$.
+\end{mainthm}
+
+Let now $p_1<p_2<\cdots$ be primes and $S=s_1+\dots+s_d$. A counting argument (Proposition~\ref{prop:null}) shows $|E|=0$ when $\log p_n/n\to\lambda$ with $\lambda S>\log 2$. The critical case is $p_n\asymp q^n$ with $q=2^{1/S}$. For $N>m\ge0$ and a string $\epsilon\in\{0,1\}^{(m,N]}$ put $x_\epsilon=\sum_{m<i\le N}\epsilon_iv(p_i)$ and
+\[
+ L_{m,N}(\epsilon)=\#\Bigl\{\eta\in\{0,1\}^{(m,N]}:\ \Bigl|\sum_{m<i\le N}(\epsilon_i-\eta_i)p_i^{-s_j}\Bigr|\le q^{-Ns_j}\ (1\le j\le d)\Bigr\},
+\]
+a finite arithmetic count. Probabilities refer to the uniform measure on strings.
+
+\begin{mainthm}[critical overlap criterion]\label{thm:overlap}
+Assume $p_n\asymp q^n$, $q=2^{1/S}$. The following are equivalent:
+\begin{enumerate}[label=\textup{(\arabic*)}]
+ \item $|E|>0$;
+ \item there is $K$ with $\lim_{m\to\infty}\sup_{N>m}\Pr\{L_{m,N}>K\}=0$;
+ \item there are $m,K$ with $\limsup_{N\to\infty}\Pr\{L_{m,N}\le K\}>0$.
+\end{enumerate}
+\end{mainthm}
+
+\begin{mainthm}[the critical perturbation exponent in dimension one]\label{thm:pert}
+Let $d=1$ and $s>0$.
+\textup{(a)} If $p_n^{-s}=c2^{-n}(1+O(n^{-\alpha}))$ with $c>0$ and $\alpha>1$, then $|E|>0$.
+\textup{(b)} For every $\varepsilon>0$ there are two increasing sequences of primes, both satisfying $|p_n/2^{n/s}-1|\le\varepsilon/n$ for $n\ge n_0$, such that $E$ is a non-degenerate interval for the first and a Cantor set of measure zero and Hausdorff dimension $1$ for the second.
+\end{mainthm}
+
+So the size of the growth rate alone does not decide the volume at criticality, and $O(1/n)$ is the exact threshold for perturbations that are guaranteed to be harmless.
+
+\medskip\noindent\textbf{Method.} All constructions use \emph{error feedback}: in each block of primes at a common scale, real coefficients that realise a target vector are rounded to $\pm1$ by a linear-dependence argument, and the rounding error, rescaled, becomes the target of the next block. This is close in spirit to the nested-box construction of Kovač and Tao~\cite{KT}. The only property of the primes used for Theorems~\ref{thm:A}--\ref{thm:count} and Corollary~\ref{cor:cancel} is that $(T,8T]$ contains many primes, proved by Chebyshev's method (Lemma~\ref{lem:cheb}); the same statements hold for any set of positive numbers with this property. Theorem~\ref{thm:pert}(b) uses the theorem of Baker, Harman and Pintz~\cite{BHP} on primes in short intervals.
+
+\section{Three lemmas}
+
+\begin{lemma}\label{lem:cheb}
+For every sufficiently large power of two $T$, the interval $(T,8T]$ contains $\gg T/\log T$ primes; in particular it contains at least $k^2$ primes when $T=16^k$ and $k$ is large.
+\end{lemma}
+
+\begin{proof}
+Let $\vartheta(x)=\sum_{p\le x}\log p$. Primes in $(n,2n]$ divide $\binom{2n}n\le4^n$, so $\vartheta(2n)-\vartheta(n)\le 2n\log2$, and summing over powers of two gives $\vartheta(T)\le2T\log2$. Let $N=8T$. Then $\binom N{N/2}\ge2^N/(N+1)$, and by Legendre's formula each $p^a\le N$ contributes at most $1$ to the exponent of $p$ in $\binom N{N/2}$; first powers contribute at most $\vartheta(N)$ in total to its logarithm, and higher powers occur only for $p\le\sqrt N$. Hence
+\[
+ \vartheta(8T)-\vartheta(T)\ge N\log 2-\log(N+1)-\sqrt N\log N-2T\log2=6T\log2-O(\sqrt T\log T).
+\]
+Dividing by $\log(8T)$ bounds the number of primes in $(T,8T]$ from below by $\gg T/\log T$, which exceeds $k^2$ for $T=16^k$ and large $k$.
+\end{proof}
+
+\begin{lemma}[rounding]\label{lem:round}
+Let $w_1,\dots,w_N\in\R^d$ with $\norm{w_i}\le1$ and $u_i\in[-1,1]$. There are $t_i\in\{-1,1\}$ with $\norm{\sum_i(u_i-t_i)w_i}\le d$.
+\end{lemma}
+
+\begin{proof}
+While more than $d$ coefficients lie in $(-1,1)$, the corresponding vectors are linearly dependent; choose a non-zero relation $\lambda$ supported on them and move the coefficients along $\lambda$ until one more coefficient reaches $\pm1$. The vector sum is unchanged. After finitely many steps at most $d$ coefficients are interior; round each to the nearest endpoint, with error at most $1$ per coefficient.
+\end{proof}
+
+\begin{lemma}\label{lem:vdm}
+Let $0<s_1<\dots<s_d$, $I_i=[16^{i-1},8\cdot16^{i-1}]$ for $1\le i\le d$, and $w(x)=(x^{-s_1},\dots,x^{-s_d})^{\mathsf T}$. There is $C=C(s_1,\dots,s_d)$ such that for all $x_i\in I_i$ the matrix $A=[w(x_1)\cdots w(x_d)]$ is invertible with $\norm{A^{-1}}\le C$.
+\end{lemma}
+
+\begin{proof}
+A non-trivial exponential sum $\sum_{j=1}^kc_je^{\lambda_ju}$ with distinct real $\lambda_j$ has at most $k-1$ real zeros: divide by $e^{\lambda_1u}$ and differentiate, and use Rolle's theorem and induction on $k$. If $A$ were singular, a non-zero left null vector would give $\sum_jc_je^{-s_ju}$ vanishing at the $d$ distinct points $u=\log x_i$. Thus $A$ is invertible on the compact set $\prod_iI_i$, and $\norm{A^{-1}}$ is continuous there.
+\end{proof}
+
+\section{A block criterion for vector series}
+
+Let $V_1,V_2,\dots$ be finite blocks of vectors (with multiplicity) and $D_n=\operatorname{diag}(a_{n,1},\dots,a_{n,d})$ with $a_{n,j}>0$. Assume, for all large $n$ and constants independent of $n$:
+\begin{enumerate}[label=\textup{(H\arabic*)}]
+ \item every element of $V_n$ is $D_nw$ with $\norm w\le1$, and $\#V_n\le C_0m_n$ for positive integers $m_n$;
+ \item $V_n$ contains $m_n$ disjoint groups of $d$ elements whose normalised vectors $w$ form matrices $A$ with $\norm{A^{-1}}\le C$, where $C\ge1$;
+ \item $\norm{D_{n+1}^{-1}D_n}\le H$ and $\sum_{k\ge n}m_ka_{k,j}\le C_1m_na_{n,j}$ for every $j$;
+ \item $m_n\ge CHd$.
+\end{enumerate}
+Let $E_n$ be the set of subsums of the vectors in the blocks $k\ge n$ and $z_n$ half of their total sum. The series is absolutely summable by (H3), and $m_na_{n,j}\to0$.
+
+\begin{theorem}\label{thm:block}
+Under \textup{(H1)--(H4)}, for all large $n$,
+\begin{equation}\label{eq:box}
+ z_n+D_n\bigl[-\tfrac{m_n}{2C},\tfrac{m_n}{2C}\bigr]^d\subseteq E_n .
+\end{equation}
+Moreover the full set of subsums $E$ has properties \textup{(ii)} and \textup{(iii)} of Theorem~\ref{thm:A}.
+\end{theorem}
+
+\begin{proof}
+\emph{Signs.} We show that every $D_nb$ with $\norm b\le m_n/C$ is a sum $\sum_{k\ge n}\sum_{v\in V_k}t_vv$ with $t_v=\pm1$; \eqref{eq:box} follows by $\epsilon_v=(1+t_v)/2$. Put $b_n=b$. Given $b_k$ with $\norm{b_k}\le m_k/C$, give each group matrix $A$ of $V_k$ the coefficient vector $A^{-1}b_k/m_k\in[-1,1]^d$ and every other element of $V_k$ the coefficient $0$; the normalised vectors then sum to $b_k$. Lemma~\ref{lem:round}, applied to all of $V_k$ at once, gives signs with normalised sum $y_k$, $\norm{b_k-y_k}\le d$. Put $b_{k+1}=D_{k+1}^{-1}D_k(b_k-y_k)$; then $\norm{b_{k+1}}\le Hd\le m_{k+1}/C$ by (H4), so the recursion continues. Since $D_ky_k=D_kb_k-D_{k+1}b_{k+1}$, we get $\sum_{k=n}^{N}D_ky_k=D_nb-D_{N+1}b_{N+1}\to D_nb$.
+
+\emph{Continuum of representations.} Split the groups of each block into two halves of $\lfloor m_n/2\rfloor$ groups and distribute the remaining elements arbitrarily; both halves satisfy (H1)--(H4) for large $n$ with modified constants. Let $U_1$ be the open box given by \eqref{eq:box} for the first half, and $U$ a non-empty open box with $\overline U\subset U_1$. Cut the second half so far that all its subsums have norm less than $\operatorname{dist}_\infty(\overline U,U_1^c)$, and split its index set into three infinite sets: one always taken, one never taken and one chosen freely. For $x\in U$ and each of the continuum many choices, the resulting second-half sum $y$ satisfies $x-y\in U_1$, which the first half completes. Different choices give different index sets, and all index sets and complements are infinite.
+
+\emph{Compactness, interior and boundary.} $E$ is compact by a diagonal argument and absolute summability. Given $x\in E$, fix a representation, keep its part before block $n$, and add \eqref{eq:box}. This gives a box inside $E$, and every point of it is within $L_{n,j}=2C_0C_1m_na_{n,j}$ of $x$ in coordinate $j$, since $z_n$ and the tail of the representation are within $C_0C_1m_na_{n,j}$ of the prefix. Hence $E=\overline{\operatorname{int}E}$. Let $B(x,n)$ be the box with centre $x$ and half-sides $L_{n,j}$; it contains a box of interior points of volume at least $\alpha|B(x,n)|$ with $\alpha=(4CC_0C_1)^{-d}$. For fixed $n$ take a maximal disjoint family $B(x_i,n)$ with $x_i\in\partial E$; it is finite, and the boxes with tripled sides cover $\partial E$. The boxes $B(x_i,n)\cap\operatorname{int}E$ are disjoint and lie in $\{y\in\operatorname{int}E:\operatorname{dist}_\infty(y,\partial E)\le\max_jL_{n,j}\}$, so
+\[
+ |\partial E|\le\frac{3^d}{\alpha}\,\bigl|\{y\in\operatorname{int}E:\operatorname{dist}_\infty(y,\partial E)\le\max_jL_{n,j}\}\bigr|\xrightarrow[n\to\infty]{}0,
+\]
+because these sets decrease to the empty set and $E$ has finite measure.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:A} and Corollary~\ref{cor:cancel}}
+
+\begin{proof}[Construction of $Q$]
+For each large $k$ choose $k^2$ primes in $(16^k,8\cdot16^k]$ (Lemma~\ref{lem:cheb}), starting with $16^k>P$, and let $Q$ be their union. Then $\#(Q\cap[1,X])\le\sum_{k\le\log_{16}X}k^2=O((\log X)^3)$ and $\sum_{p\in Q}p^{-t}\le\sum_kk^216^{-kt}<\infty$ for $t>0$.
+\end{proof}
+
+\begin{proof}[Proof of \textup{(i)--(iii)}]
+Only now fix $d$ and $s_1<\dots<s_d$. Put $R=16^d$ and let block $n$ consist of the primes chosen for $k=dn,\dots,dn+d-1$. Put $D_n=\operatorname{diag}(R^{-ns_j})$ and $w(u)=(u^{-s_j})_j$, so that $v(p)=D_nw(p/R^n)$ with $p/R^n\in(16^i,8\cdot16^i]$, $0\le i<d$. Taking one prime from each of the $d$ segments gives $m_n=(dn)^2$ disjoint groups, whose matrices have $\norm{A^{-1}}\le C$ by Lemma~\ref{lem:vdm}; $\#V_n\le 4dm_n$; $H=R^{s_d}$; and $\sum_{k\ge n}m_kR^{-ks_j}\le m_nR^{-ns_j}\sum_{h\ge0}(1+h)^2R^{-hs_1}$. Theorem~\ref{thm:block} applies.
+\end{proof}
+
+\begin{proof}[Proof of \textup{(iv)}]
+Let $Z=\sum_{p\in Q}\xi_pv(p)$ with independent fair $\xi_p\in\{0,1\}$. Its characteristic function satisfies $|\phi(t)|=\prod_{p\in Q}|\cos(\langle t,v(p)\rangle/2)|$. For large $\norm t$ let $n$ be the first block with $\norm{D_nt}\le1/d$; then $\norm{D_nt}>R^{-s_d}/d$ and $n\ge\log(d\norm t)/(s_d\log R)$. For a group matrix $A$ of block $n$, the phases are the entries of $A^{\mathsf T}D_nt$. They are at most $1$ in absolute value, and at least one is at least $\lambda=R^{-s_d}/(d^2C)$, since $\norm{(A^{\mathsf T})^{-1}}\le d\norm{A^{-1}}$. Each of the $(dn)^2$ groups therefore contributes a factor at most $\cos(\lambda/2)<1$, and
+\[
+ |\phi(t)|\le\cos(\lambda/2)^{(dn)^2}\le\exp\bigl(-c(\log\norm t)^2\bigr).
+\]
+Thus $|t|^k\phi(t)$ is integrable for every $k$, and $Z$ has a $C^\infty$ density. Its support lies in the compact set $E_Q$; conversely, near any $x\in E_Q$, fix a long prefix of a representation of $x$: it has positive probability, and the tail moves the sum by an arbitrarily small amount. So the support is $E_Q$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:cancel}]
+Take $Q$ from Theorem~\ref{thm:A} with the given $P$ and the exponents of $S$, and split its blocks into two halves as in the proof of Theorem~\ref{thm:block}. The sign version of \eqref{eq:box}, applied to each half with target $b=0$, gives $t_p=\pm1$ on each half with $\sum t_pv(p)=0$. Each half is infinite, so it has infinitely many signs of one kind; after changing all signs of a half if necessary, the first half has infinitely many $+1$ and the second infinitely many $-1$. Set $\sigma_p=t_p$ on $Q$ and $0$ elsewhere. Absolute convergence holds since $\sum_{p\in Q}p^{-t}<\infty$. Taking $S=\{1,\dots,m\}$, $A=\{\sigma_p=1\}$ and $B=\{\sigma_p=-1\}$ gives the last statement.
+\end{proof}
+
+\begin{remark}\label{rem:sharp}
+(1) If a non-empty finite set $F$ of primes and signs $\sigma_p\ne0$ gave $\sum_{p\in F}\sigma_pp^{-j}=0$ for an integer $j\ge1$, multiplying by $\prod_{p\in F}p^j$ and reducing modulo some $p_0\in F$ would leave $\sigma_{p_0}\prod_{p\ne p_0}p^j\not\equiv0$. (2) If $\sigma\ne0$ has first non-zero index $p_0$, then $p_0^j\sum_p\sigma_pp^{-j}=\pm1+\sum_{p>p_0}\sigma_p(p_0/p)^j\to\pm1$ as $j\to\infty$; so no single $\sigma$ cancels all large integer powers, and the set $S$ in Corollary~\ref{cor:cancel} must be finite. (3) Infinitely many primes are not enough: if $q_{n+1}>q_n^2$, then for $s>0$ the subsums of $q_n^{-s}$ are covered by $2^n$ intervals of total length at most $2^{n+1}q_{n+1}^{-s}\to0$, so every $E$ built on such a set has empty interior.
+\end{remark}
+
+\section{Proof of Theorem~\ref{thm:count}}
+
+\begin{proof}
+(a) Cutting at $X$, the set $E_Q(s)$ is covered by $2^{\#(Q\cap[1,X])}$ intervals of length $\sum_{n>X}n^{-s}\le C_sX^{1-s}$. If $|E_Q(s)|>0$, then $\#(Q\cap[1,X])\log2\ge(s-1)\log X-O_s(1)$, so $\liminf\#(Q\cap[1,X])/\log X\ge(s-1)/\log2$. Let $s\to\infty$.
+
+(b) Put $h_k=\min(k,\lfloor f(16^k)\rfloor)$ and choose $h_k$ primes in $(16^k,8\cdot16^k]$ for large $k$; the count bound is immediate. Given $d$ and the exponents, choose an integer $M\ge CR^{s_d}d$ with $R=16^d$ and $C$ from Lemma~\ref{lem:vdm}, and let $Q_M\subseteq Q$ consist of $M$ of the chosen primes from each segment with $h_k\ge M$. The blocks formed as in Section~4 from $Q_M$ satisfy (H1)--(H4) with $m_n=M$. Hence $E_{Q_M}\subseteq E_Q$ has non-empty interior.
+\end{proof}
+
+\section{Critical volume}
+
+From now on $p_1<p_2<\cdots$ are primes, $v_n=v(p_n)$, $E=E(v_n)$ and $E_m=E((v_n)_{n>m})$; these sets are compact.
+
+\begin{proposition}\label{prop:null}
+If $\log p_n/n\to\lambda\in(0,\infty)$ and $\lambda S>\log2$, then $|E|=0$.
+\end{proposition}
+
+\begin{proof}
+$E$ is covered by $2^n$ translates of $\prod_j[0,r_{n,j}]$ with $r_{n,j}=\sum_{k>n}p_k^{-s_j}=e^{-s_j\lambda n+o(n)}$. The total volume is $e^{n(\log2-\lambda S)+o(n)}\to0$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:overlap}]
+Let $D_N=\operatorname{diag}(q^{-Ns_j})$, so that $\det D_N=2^{-N}$, and choose $H$ with $E_N\subseteq D_N[0,H]^d$ for all $N$ (possible since $p_i\ge cq^i$). Put $W_m=2^m|E_m|$. From $E_m=E_{m+1}\cup(v_{m+1}+E_{m+1})$ we get $W_m\le W_{m+1}\le H^d$, so $W_m\uparrow W_\infty$; if $|E|=0$ all $W_m=0$. Write $d_N(x,y)=\max_jq^{Ns_j}|x_j-y_j|$.
+
+(1)$\Rightarrow$(2). Fix $m<N$ and $K$, and let $B$ be the set of strings with $L_{m,N}>K$. Choose a maximal family of strings in $B$ whose points $x_\epsilon$ are pairwise at $d_N$-distance $>2$, say $J$ of them, and let $G$ be the set of strings within distance $2$ of one of them. Then $B\subseteq G$, and $J(K+1)\le|G|$ because the radius-$1$ neighbourhoods of the chosen strings are disjoint and each has more than $K$ elements. Put $g=|G|/2^{N-m}$. Since $E_m=\bigcup_\epsilon(x_\epsilon+E_N)$ and the sets $x_\epsilon+E_N$ with $\epsilon\in G$ lie in $J$ boxes $x_c+D_N[-2,H+2]^d$,
+\[
+ W_m\le(1-g)W_N+J(H+4)^d2^{m-N}\le(1-g)W_N+g\frac{(H+4)^d}{K+1}.
+\]
+Choose $K$ with $(H+4)^d/(K+1)\le W_0/2$. Using $W_N\ge W_0$ we obtain $W_m\le W_N-gW_0/2$, hence
+\[
+ \Pr\{L_{m,N}>K\}\le g\le\frac{2(W_\infty-W_m)}{W_0},
+\]
+which is independent of $N$ and tends to $0$.
+
+(2)$\Rightarrow$(3) is clear.
+
+(3)$\Rightarrow$(1). Among strings with $L_{m,N}\le K$ choose points greedily, each time discarding the strings within distance $1$ of the chosen one; at most $K$ strings are discarded each time. The chosen points are pairwise at distance $>1$, so the boxes $x_\epsilon+D_N[-\frac12,\frac12]^d$ are disjoint, each of volume $2^{-N}$, and they lie in the $\frac12q^{-Ns_1}$-neighbourhood of $E_m$. Hence this neighbourhood has volume at least $2^{-m}\Pr\{L_{m,N}\le K\}/K$; letting $N\to\infty$ along a suitable subsequence gives $W_m\ge\limsup_N\Pr\{L_{m,N}\le K\}/K>0$.
+\end{proof}
+
+\begin{remark}
+The proof uses only $\det D_N=2^{-N}$, $E_N\subseteq D_N[-H,H]^d$ and $\norm{D_N}\to0$, and applies to any absolutely summable vector series with this critical scaling.
+\end{remark}
+
+\section{Dimension one}
+
+Let $d=1$, $a_n=p_n^{-s}$ and $r_n=\sum_{k>n}a_k$. We recall the two non-critical cases. If $p_{n+1}/p_n\to q$, then $r_n/a_n\to1/(q^s-1)$. If $q^s<2$, then $a_n\le r_n$ eventually, and Kakeya's greedy argument shows that a tail of $E$ is an interval. If $q^s>2$, then $E$ is a Cantor set of measure zero; a mass-distribution argument gives $\dim_HE=\log2/(s\log q)$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:pert}\textup{(a)}]
+Here $a_n-r_n=O(2^{-n}n^{-\alpha})$. Starting at index $m$ with the interval $[0,a_m+r_m]$ of length $\sim2c2^{-m}$, each level replaces every interval by two subintervals, and the total length removed is at most $\sum_{n\ge m}2^{n-m}(a_n-r_n)_+\ll2^{-m}\sum_{n\ge m}n^{-\alpha}=o(2^{-m})$. The nested unions decrease to $E_m$, which therefore has positive length for large $m$.
+\end{proof}
+
+For part (b) we choose primes near prescribed reals. By~\cite{BHP}, every interval $[x,x+x^{0.525}]$ with $x$ large contains a prime. Given targets $b_n\sim2^{-n}$, a prime $p_n\in[b_n^{-1/s},b_n^{-1/s}+b_n^{-0.525/s}]$ satisfies, with $\kappa=0.475/s$,
+\begin{equation}\label{eq:pick}
+ p_n=b_n^{-1/s}\bigl(1+O(2^{-\kappa n})\bigr),\qquad a_n=b_n+O(2^{-(1+\kappa)n}),
+\end{equation}
+and the primes increase for large $n$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:pert}\textup{(b)}, the interval]
+Take $b_n=2^{-n}(1-n^{-2})$. Then $\sum_{j\ge1}b_{n+j}-b_n\ge2^{-n-1}(n^{-2}-(n+1)^{-2})\gg2^{-n}n^{-3}$, which dominates the error in \eqref{eq:pick}, so $a_n<r_n$ for large $n$ and a tail of $E$ is an interval. Since $n^{-2}\le\varepsilon/n$ eventually, $|p_n/2^{n/s}-1|\le\varepsilon/n$ for large $n$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:pert}\textup{(b)}, the Cantor set]
+\emph{Targets.} Fix an integer $A\ge1$. For even $i\ge2$ let $l_i$ be the least odd integer $\ge\log_2i+A$. Set $d_i=0$ for odd $i$ and, for even $i$,
+\begin{equation}\label{eq:rec}
+ d_i=2^{-l_i}+\sum_{\substack{2\le j\le l_i\\ j\text{ even}}}2^{-j}d_{i+j}.
+\end{equation}
+In the norm $\sup_ii|d_i|$, the linear part has norm at most $\sum_{h\ge1}4^{-h}=\frac13$, because $1/(i+j)\le1/i$, and $2^{-l_i}\le2^{-A}/i$. So \eqref{eq:rec} has a unique solution with $0\le d_i\le\frac32 2^{-A}/i$. Put $b_i=2^{-i}(1-d_i)$. Then \eqref{eq:rec} says exactly that
+\[
+ b_i=\sum_{j=1}^{l_i}b_{i+j}\qquad\text{for every even }i .
+\]
+Choose primes by \eqref{eq:pick}. Replacing the pattern $1\,0^{l_i}$ on $[i,i+l_i]$ by $0\,1^{l_i}$, or conversely, changes a subsum by at most $C_s2^{-(1+\kappa)i}$. Taking $A$ and then $n_0$ large gives $|p_n/2^{n/s}-1|\le\varepsilon/n$ for $n\ge n_0$.
+
+\emph{Hits.} Fix $\theta$ with $1/(1+\kappa)<\theta<1$ and an integer $h\ge1$, and split $[\lceil\theta N\rceil,N]$ into $h$ consecutive windows of almost equal length. For a uniformly random string, call an even $i$ with $[i,i+l_i]$ inside a window a \emph{hit} if the string shows one of the two patterns there; this has probability $2^{-l_i}\in[2^{-A-2}/N,2^{-A}/(\theta N)]$. A window contains $\gg_{\theta,h}N$ admissible $i$, so the number $Z$ of hits in it has $\E Z\ge\mu_0>0$, uniformly in $N$. Two hits cannot overlap: if $i<i'\le i+l_i$ with $i'$ even, then $i'\le i+l_i-1$ because $i+l_i$ is odd, so the positions $i',i'+1$ lie in the constant tail of the earlier pattern, whereas the later pattern needs them to differ. Hits with disjoint patterns are independent, so $\E Z^2\le\E Z+(\E Z)^2$ and $\Pr(Z>0)\ge\mu_0/(1+\mu_0)$. Windows involve disjoint positions, so all $h$ windows contain a hit with probability at least $\rho_h=(\mu_0/(1+\mu_0))^h$.
+
+\emph{Measure zero.} If every window contains a hit, flipping the pattern or not in one hit per window gives $2^h$ distinct strings whose sums differ from the original by at most $hC_s2^{-(1+\kappa)\theta N}=o(2^{-N})$. Hence $\liminf_N\Pr\{L_{m,N}\ge2^h\}\ge\rho_h$ for every $m$. If $|E|>0$, Theorem~\ref{thm:overlap}(2) gives $K$ with $\sup_N\Pr\{L_{m,N}>K\}\to0$; choosing $2^h>K$ gives a contradiction. So $|E|=0$.
+
+\emph{Dimension.} Fix $L\ge2$ and force the digits at multiples of $L$ (and at early positions) to be $0$. If two such strings first differ at a free position $i$, then with $(1\pm\gamma)2^{-k}$ bounds on $a_k$, $\gamma=2^{-L-2}$, their sums differ by at least $2^{-i}[(1-\gamma)-(1+\gamma)(1-2^{-L})]\ge2^{-i-L-1}$. Giving the free digits fair independent values, an interval of length $<2^{-n-L-1}$ meets one prefix class of length $n$ only and has probability $\le C_L2^{-n(1-1/L)}$; the mass distribution principle gives $\dim_HE\ge1-1/L$. Thus $\dim_HE=1$. The set is compact, perfect (flip one late digit) and null, hence a Cantor set.
+\end{proof}
+
+\section{Remarks}
+
+\begin{enumerate}[leftmargin=2em]
+\item Theorems~\ref{thm:A} and \ref{thm:count} and Corollary~\ref{cor:cancel} use only Lemma~\ref{lem:cheb}. They hold verbatim for any locally finite set of positive reals with at least $k^2$ (respectively, a number tending to infinity of) points in $(16^k,8\cdot16^k]$.
+\item Theorem~\ref{thm:block} gives a sufficient condition for non-empty interior of achievement sets in every dimension, in the direction of~\cite[Problem~27]{GPW}.
+\item We do not know a complete description of the volume in dimension $d\ge2$ in terms of simple growth parameters, nor whether positive volume and non-empty interior coincide in the critical class.
+\item We found no earlier statement of Theorem~\ref{thm:A}, Corollary~\ref{cor:cancel} or Theorems~\ref{thm:count}--\ref{thm:pert} in the literature on achievement sets and unit fractions; the error-feedback idea is close to~\cite{KT}, and we would be grateful for further references.
+\end{enumerate}
+
+\subsection*{Acknowledgements}
+We thank Ian Tian, who posed the problems to the models, relayed and reviewed the results, and prepared the repository.
+
+\begin{thebibliography}{9}
+\bibitem{BHP} R. C. Baker, G. Harman and J. Pintz, The difference between consecutive primes, II, \emph{Proc. London Math. Soc.} (3) 83 (2001), 532--562.
+\bibitem{EG} P. Erdős and R. L. Graham, \emph{Old and New Problems and Results in Combinatorial Number Theory}, Monographies de L'Enseignement Mathématique 28, Geneva, 1980.
+\bibitem{GPW} S. Głąb and F. Prus-Wiśniowski, Achievement sets -- current results and open problems, arXiv:2512.17285 (2025).
+\bibitem{Kov} V. Kovač, On the set of points represented by harmonic subseries, \emph{Amer. Math. Monthly} 132 (2025), no.~9; arXiv:2405.07681.
+\bibitem{KT} V. Kovač and T. Tao, On several irrationality problems for Ahmes series, \emph{Acta Math. Hungar.} 175 (2025), 572--608; arXiv:2406.17593.
+\end{thebibliography}
+
+\end{document}
