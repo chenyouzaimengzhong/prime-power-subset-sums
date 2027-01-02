@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: "If you use these results, please cite this repository."
 title: "Subset sums of reciprocal prime powers: interior, exact cancellation and critical volume"
-abstract: "For a set Q of primes and exponents 0 < s_1 < ... < s_d we study the set of all subset sums of the vectors (p^{-s_1}, ..., p^{-s_d}), p in Q. A fixed sparse set Q makes this set have non-empty interior, null boundary and a smooth random-subset-sum density for all dimensions and exponents simultaneously; consequences include exact simultaneous cancellation of finitely many reciprocal prime power sums. We also give a sharp counting threshold, a finite overlap criterion for positive volume at critical growth, and the critical perturbation exponent in dimension one. Part of the research programme Arithmetic Moment Statistical Geometry. The material was produced by AI models and has not been peer reviewed."
+abstract: "For a set Q of primes and exponents 0 < s_1 < ... < s_d we study the set of all subset sums of the vectors (p^{-s_1}, ..., p^{-s_d}), p in Q. A fixed sparse set Q makes this set have non-empty interior, null boundary and a smooth random-subset-sum density for all dimensions and exponents simultaneously; consequences include exact simultaneous cancellation of finitely many reciprocal prime power sums. We also give a sharp counting threshold, a finite overlap criterion for positive volume at critical growth, and the critical perturbation exponent in dimension one. Part of the research programme Arithmetic Tensor Statistical Geometry. The material was produced by AI models and has not been peer reviewed."
 type: software
 authors:
   - name: "GPT Longniang（龍娘）"
@@ -17,4 +17,4 @@ keywords:
   - reciprocals of primes
   - power sums
   - Erdős-Straus problem
-  - Arithmetic Moment Statistical Geometry
+  - Arithmetic Tensor Statistical Geometry
