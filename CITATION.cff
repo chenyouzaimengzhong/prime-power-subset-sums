@@ -7,7 +7,7 @@ authors:
   - name: "GPT Longniang（龍娘）"
   - name: "Claude Daxiaojie（大小姐）"
   - name: "Ian Tian"
-version: "1.0"
+version: "1.0.1"
 date-released: "2027-01-02"
 license: Apache-2.0
 repository-code: "https://github.com/chenyouzaimengzhong/prime-power-subset-sums"
