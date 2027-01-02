@@ -6,7 +6,7 @@
 
 > 研究成品由 AI 模型產生，尚未經過同儕審查。我們在子集和集合與單位分數的文獻中沒有找到這些結果的較早敘述；方法與 Kovač–Tao 的構造同一脈絡。若有遺漏，歡迎開 issue 指正。
 
-本資料庫屬於研究計畫**算術張量統計幾何**（Arithmetic Tensor Statistical Geometry）：研究離散的算術來源（例如質數集合）經由矩與張量映射到有限維空間後，產生的幾何結構（內部、體積、維度、重疊），以及這些結構如何決定統計上的可辨識性。同一計畫的另一篇是 [ma-vertical-sato-tate](https://github.com/chenyouzaimengzhong/ma-vertical-sato-tate)（Ma 猜想 5.9 的證明）。這是一個研究計畫的名稱，不是已成立的學科；每篇論文都用具體描述內容的標題。名稱與 OpenAI 的 Arithmetic Tensor Geometry 相近，但兩者無關，本計畫的結果並非由該理論推得。
+本論文屬於研究計畫[算術張量統計幾何](https://github.com/chenyouzaimengzhong/arithmetic-tensor-statistical-geometry)，計畫總覽與相關研究筆記放在該資料庫。
 
 ## 論文
 

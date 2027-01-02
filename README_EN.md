@@ -6,7 +6,7 @@
 
 > This material was produced by AI models and has not been peer reviewed. We found no earlier statement of these results in the literature on achievement sets and unit fractions; the method is in the spirit of the construction of Kovač and Tao. Corrections are welcome as issues.
 
-This repository belongs to the research programme **Arithmetic Tensor Statistical Geometry**: the study of the geometric structures (interior, volume, dimension, overlap) produced when discrete arithmetic sources such as sets of primes are mapped into finite-dimensional spaces through moments and tensors, and of how these structures govern statistical identifiability. Another paper of the programme is [ma-vertical-sato-tate](https://github.com/chenyouzaimengzhong/ma-vertical-sato-tate) (a proof of Ma's Conjecture 5.9). The name denotes a research programme, not an established discipline; each paper has a title that describes its content. Despite the similar name, the programme is unrelated to OpenAI's Arithmetic Tensor Geometry, and its results are not derived from that theory.
+This paper is part of the research programme [Arithmetic Tensor Statistical Geometry](https://github.com/chenyouzaimengzhong/arithmetic-tensor-statistical-geometry); the overview and related research notes are in that repository.
 
 ## Paper
 

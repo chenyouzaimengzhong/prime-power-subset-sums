@@ -2,7 +2,7 @@
 
 ## 未發布
 
-- 研究計畫名稱改為「算術張量統計幾何」（Arithmetic Tensor Statistical Geometry），並註明與 OpenAI 的 Arithmetic Tensor Geometry 無關。
+- README 改為連結到研究計畫資料庫 arithmetic-tensor-statistical-geometry，計畫說明移到該處。
 
 ## v1.0（2027-01-02）
 
