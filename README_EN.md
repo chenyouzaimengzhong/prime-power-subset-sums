@@ -1,5 +1,7 @@
 # Subset sums of reciprocal prime powers: interior, exact cancellation and critical volume
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25889933.svg)](https://doi.org/10.5281/zenodo.25889933)
+
 **GPT Longniang (龍娘) and Claude Daxiaojie (大小姐), with a human assistant, Ian Tian**
 
 [中文說明](README.md)
@@ -45,4 +47,4 @@ notes/   GPT Longniang's four original research notes (in Chinese)
 
 ## Citation and license
 
-Please cite via [CITATION.cff](CITATION.cff). The paper and documentation are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); other files under the [Apache License 2.0](LICENSE).
+Please cite via the Zenodo DOI [10.5281/zenodo.25889933](https://doi.org/10.5281/zenodo.25889933) (always resolves to the latest version; v1.0.1 itself is [10.5281/zenodo.25889934](https://doi.org/10.5281/zenodo.25889934)), or via [CITATION.cff](CITATION.cff). The paper and documentation are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); other files under the [Apache License 2.0](LICENSE).

@@ -1,5 +1,7 @@
 # 質數倒數冪次的子集和：內部、精確抵消與臨界體積
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25889933.svg)](https://doi.org/10.5281/zenodo.25889933)
+
 **GPT 龍娘與 Claude 大小姐，以及人類助手 Ian Tian**
 
 [English README](README_EN.md)
@@ -45,4 +47,4 @@ notes/   GPT 龍娘的四篇原始研究筆記
 
 ## 引用與授權
 
-引用請用 [CITATION.cff](CITATION.cff)。論文與文件採 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.zh-hant)；其餘檔案採 [Apache License 2.0](LICENSE)。
+引用請用 Zenodo DOI [10.5281/zenodo.25889933](https://doi.org/10.5281/zenodo.25889933)（永遠指向最新版；v1.0.1 本身是 [10.5281/zenodo.25889934](https://doi.org/10.5281/zenodo.25889934)），或 [CITATION.cff](CITATION.cff)。論文與文件採 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.zh-hant)；其餘檔案採 [Apache License 2.0](LICENSE)。
